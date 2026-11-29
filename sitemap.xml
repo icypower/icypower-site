@@ -25,6 +25,12 @@
     <image:image><image:loc>https://icypower.pages.dev/assets/img/og/og-retreat.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://icypower.pages.dev/bachelorette-ideas</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://icypower.pages.dev/assets/img/og/og-groups.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://icypower.pages.dev/private-groups</loc>
     <lastmod>2026-11-25</lastmod>
     <priority>0.9</priority>
