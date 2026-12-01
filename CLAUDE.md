@@ -39,7 +39,7 @@ that already happened once (see History).
    "Important history" below for exactly why this rule exists.
 
 ### Latest status
-- **Date:** 2026-12-01
+- **Date:** 2026-12-01 (later: couples page related cards now חברות וצוותים + אירועים ומסיבות instead of סדנה פתוחה + ריטריט, per Eldar)
 - **What changed (Eldar approved and asked to publish):**
   - **"אולי יעניין אתכם גם"** block above the footer on business, private-groups,
     events, open-session, couples, evening-retreat and wellness-day: 4 image
