@@ -956,3 +956,23 @@ html.a11y-motion-off *,html.a11y-motion-off *::before,html.a11y-motion-off *::af
   .container{padding-inline:40px}
   .hero-inner{max-width:840px}
 }
+
+/* "אולי יעניין אתכם גם": related-page cards above the footer */
+.related-links{background:linear-gradient(180deg,#EAF4FA 0%,#DCEDF7 100%);border-top:1px solid var(--line)}
+.related{text-align:center}
+.related h2{font-size:clamp(1.35rem,2.8vw,1.8rem);margin:6px 0 22px}
+.related-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;text-align:start}
+.rel-card{position:relative;display:flex;flex-direction:column;background:#fff;border-radius:18px;overflow:hidden;color:var(--ink);text-decoration:none;box-shadow:0 6px 18px rgba(18,52,77,.08);border:1px solid rgba(28,110,156,.12);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.rel-img{display:block;aspect-ratio:16/10;background-size:cover;background-position:center;transition:transform .5s ease}
+.rel-body{display:flex;flex-direction:column;gap:3px;padding:14px 16px 16px;padding-inline-end:52px}
+.rel-body b{font-size:1.05rem;font-weight:800}
+.rel-body small{font-size:.88rem;color:var(--ink-dim)}
+.rel-arrow{position:absolute;inset-inline-end:14px;bottom:16px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#EAF4FA;color:var(--accent);transition:background .25s,color .25s,transform .25s}
+.rel-arrow svg{width:16px;height:16px}
+.rel-card:hover,.rel-card:focus-visible{transform:translateY(-4px);box-shadow:0 14px 30px rgba(18,52,77,.16);border-color:rgba(28,110,156,.35)}
+.rel-card:hover .rel-img{transform:scale(1.04)}
+.rel-card:hover .rel-arrow,.rel-card:focus-visible .rel-arrow{background:var(--accent);color:#fff;transform:translateX(-3px)}
+.rel-card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media(max-width:900px){.related-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media(max-width:420px){.rel-body{padding:12px 12px 14px;padding-inline-end:12px}.rel-body small{display:none}.rel-arrow{display:none}.rel-body b{font-size:.95rem}}
+@media(prefers-reduced-motion:reduce){.rel-card,.rel-img,.rel-arrow{transition:none}.rel-card:hover{transform:none}.rel-card:hover .rel-img{transform:none}}

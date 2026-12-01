@@ -39,6 +39,34 @@ that already happened once (see History).
    "Important history" below for exactly why this rule exists.
 
 ### Latest status
+- **Date:** 2026-12-01
+- **What changed (Eldar approved and asked to publish):**
+  - **"אולי יעניין אתכם גם"** block above the footer on business, private-groups,
+    events, open-session, couples, evening-retreat and wellness-day: 4 image
+    cards linking to related existing pages, on a light ice-blue band
+    (`.related-links`/`.rel-card` in `styles.css`). No `.reveal` on it: the
+    retreat and day-builder pages don't run the site's reveal script.
+  - **"איך זה עובד" removed from the top nav** on every page (its `#how`
+    section was removed in Sept). The two body buttons that pointed there
+    (open-session, private-groups) now go to `ice-bath-guide.html`.
+  - **Home page:** the "כבר עבדנו עם" logo strip now sits right under
+    `#wellness-events`, above `#sessions`.
+  - **Privacy:** phone numbers in `wa-review-5.jpg` are blurred. The other
+    review screenshots have no visible numbers.
+  - 4 heavy photos recompressed (booking-hero, g06, g14, ph-land-4).
+- **Rule (Eldar, 2026-11-29): don't invent products.** SEO work only
+  improves existing pages with confirmed facts. The bachelorette guide
+  (branch `claude/seo-week-2026-11-29`) was rejected and is not published.
+- **Google Business Profile:** created and verified by Eldar (2026-12-01),
+  service-area business, address hidden. Its phone (054-485-1461) differs from
+  the site's 054-878-7766: flagged to Eldar, his call.
+- **Search Console:** verified (HTML file `googledb10ea8548b02621.html` +
+  `_redirects` rewrite, don't delete either). Sitemap showed "Couldn't
+  fetch" on a new property; request-indexing quota was 0 for the first days.
+- **Still needed from Eldar/Oron:** customer search phrases, Instagram/Facebook
+  website links, GBP photos/services/review link.
+
+### Latest status (previous)
 - **Date:** 2026-11-25
 - **What changed:** Published (Eldar approved in chat):
   - new guide page `ice-bath-guide.html` ("אמבטיות קרח: כל מה שצריך לדעת
@@ -2338,6 +2366,7 @@ that already happened once (see History).
 - **Anything the next session needs to know:** See the 2026-08-03 entry's notes about push auth (`GITHUB_TOKEN_ICYPOWER`) and the two-session-at-once risk.
 
 ### History (previous)
+- 2026-12-01 — Related-page cards, nav "how it works" removed, logo strip moved up, review phone numbers blurred, photos compressed.
 - 2026-11-25 — Search Console ownership verified; Eldar to submit sitemap.xml + request indexing.
 - 2026-11-25 — Added the Google Search Console verification file + `_redirects` rewrite.
 - 2026-11-25 — Published ice-bath-guide.html + WebSite alternateName (site name); weekly SEO now approval-only.
