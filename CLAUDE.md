@@ -39,6 +39,27 @@ that already happened once (see History).
    "Important history" below for exactly why this rule exists.
 
 ### Latest status
+- **Date:** 2026-12-02
+- **SEO plan, step 0-1 (preview only, branch `claude/seo-step1-identity`, NOT merged,
+  waiting for Eldar's approval):**
+  - **Phone unified to Eldar's 054-485-1461** (his decision, so the site matches the
+    Google Business Profile): every visible number, `tel:`, `wa.me` link, the
+    day builder's `WA_NUMBER`, `seo/pages.json` (JSON-LD), `llms.txt` and
+    `.claude/product-marketing.md`. WhatsApp leads now go to Eldar, not Oron.
+    `invites/` (private event invites) were left on the old number on purpose.
+  - **Lead tracking:** every WhatsApp link that had no prefilled text now says
+    "היי, הגעתי מהאתר (<page>) ואשמח לפרטים", so leads show which page they came from.
+  - **Hebrew brand name visible:** footer line on all pages is now "Icy Power
+    (אייסי פאוור): סדנאות וולנס…", copyright line adds "אייסי פאוור", and the home
+    about text says "ב-Icy Power (אייסי פאוור) החזון שלנו…". Goal: "אייסי פאוור"
+    should return us, not the game Icy Tower.
+- **Goals agreed (Eldar, 2026-12-02):** focus 1 = companies (אירוע חברה), 2 = private
+  groups (אירוע פרטי), 3 later = open sessions. Centre first, all Israel served.
+  Customer phrases: סדנאות, סדנאות וולנס, אירוע פרטי, אירוע חברה. Almost no leads
+  today (no ads). OK to pay ~₪100/yr for an own domain (step 5 of the plan).
+- **Rule (2026-11-29): don't invent products.** Only improve existing pages.
+
+### Latest status (previous)
 - **Date:** 2026-12-01 (later: couples page related cards now חברות וצוותים + אירועים ומסיבות instead of סדנה פתוחה + ריטריט, per Eldar)
 - **What changed (Eldar approved and asked to publish):**
   - **"אולי יעניין אתכם גם"** block above the footer on business, private-groups,
@@ -2366,6 +2387,7 @@ that already happened once (see History).
 - **Anything the next session needs to know:** See the 2026-08-03 entry's notes about push auth (`GITHUB_TOKEN_ICYPOWER`) and the two-session-at-once risk.
 
 ### History (previous)
+- 2026-12-02 — SEO step 1 on preview: phone → 054-485-1461 everywhere, WhatsApp texts tagged by page, "אייסי פאוור" visible in footer/home.
 - 2026-12-01 — Related-page cards, nav "how it works" removed, logo strip moved up, review phone numbers blurred, photos compressed.
 - 2026-11-25 — Search Console ownership verified; Eldar to submit sitemap.xml + request indexing.
 - 2026-11-25 — Added the Google Search Console verification file + `_redirects` rewrite.

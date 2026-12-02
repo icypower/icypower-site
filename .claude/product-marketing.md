@@ -18,7 +18,7 @@ add facts that aren't here or on the site.
   Eilat. Open workshops, morning workshops (`/booking`) and the evening
   retreat are held at a villa garden in Savyon (סביון); the exact location is
   sent after booking. Do not publish a street address.
-- **Contact:** WhatsApp/phone 054-878-7766 (+972-54-878-7766),
+- **Contact:** WhatsApp/phone 054-485-1461 (+972-54-485-1461),
   icypowerteam@gmail.com, Instagram @the.icy.power.il.
 
 ## Goal of the website
