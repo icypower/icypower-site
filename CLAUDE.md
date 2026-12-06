@@ -53,6 +53,11 @@ that already happened once (see History).
     (אייסי פאוור): סדנאות וולנס…", copyright line adds "אייסי פאוור", and the home
     about text says "ב-Icy Power (אייסי פאוור) החזון שלנו…". Goal: "אייסי פאוור"
     should return us, not the game Icy Tower.
+- **Weekly SEO 2026-12-06 (preview, branch `claude/seo-week-2026-12-06`, built ON TOP of
+  `claude/seo-step1-identity`, NOT merged):** Eldar's phrases in titles/descriptions
+  (home, business, private-groups) and in the business/private-groups hero eyebrows
+  ("אירוע חברה · סדנאות וולנס לצוותים", "אירוע פרטי · סדנאות וולנס לחבר׳ה"). Merging
+  this branch also publishes step 1.
 - **Goals agreed (Eldar, 2026-12-02):** focus 1 = companies (אירוע חברה), 2 = private
   groups (אירוע פרטי), 3 later = open sessions. Centre first, all Israel served.
   Customer phrases: סדנאות, סדנאות וולנס, אירוע פרטי, אירוע חברה. Almost no leads
@@ -2387,6 +2392,7 @@ that already happened once (see History).
 - **Anything the next session needs to know:** See the 2026-08-03 entry's notes about push auth (`GITHUB_TOKEN_ICYPOWER`) and the two-session-at-once risk.
 
 ### History (previous)
+- 2026-12-06 — Weekly SEO on preview: customer phrases in titles + hero eyebrows (business, private-groups, home).
 - 2026-12-02 — SEO step 1 on preview: phone → 054-485-1461 everywhere, WhatsApp texts tagged by page, "אייסי פאוור" visible in footer/home.
 - 2026-12-01 — Related-page cards, nav "how it works" removed, logo strip moved up, review phone numbers blurred, photos compressed.
 - 2026-11-25 — Search Console ownership verified; Eldar to submit sitemap.xml + request indexing.
