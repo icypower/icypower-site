@@ -39,6 +39,72 @@ that already happened once (see History).
    "Important history" below for exactly why this rule exists.
 
 ### Latest status
+- **Date:** 2026-12-10
+- **What changed:** Eldar asked for the homepage hero's **desktop**
+  background to stop being "several videos played one after another"
+  and become **one single video, looped**, containing all of them
+  back-to-back - same simpler model the **mobile** hero already used
+  (a single looped clip, unchanged by this round).
+  - Pulled the 9 clips `assets/main.js`'s desktop `heroClips` array
+    already cycled through (`hero-9/16/13/11/2/4/5/10/15.mp4`, in that
+    exact order) and concatenated them with ffmpeg into one new file,
+    **`assets/video/hero-combined.mp4`** (~7.9MB, well under
+    Cloudflare's 25MB/file limit - that limit has bitten this project
+    before, see the 2026-08-02 hero-video History entries, so checked
+    proactively). Every clip kept its **exact original length** - only
+    joined, nothing trimmed. Two of the 9 source clips weren't 30fps
+    CFR (one was 60fps, one variable-framerate) - normalized every
+    clip to 30fps CFR with ffmpeg's `fps` filter before the `concat`
+    filter join (not the concat demuxer/stream-copy, which only works
+    safely when every input is bit-identical) - this is what actually
+    produces a clean, frame-accurate splice at those two boundaries
+    instead of a stutter. Verified by extracting frames right at all
+    8 internal splice points and visually confirming no corrupted/
+    duplicated/frozen frames anywhere, including across the two
+    non-30fps joins.
+  - **Simplified `assets/main.js`'s hero-video block** to a single
+    `if` that just sets `heroVidA.src` (mobile → `hero-mobile-1.mp4`,
+    desktop → the new `hero-combined.mp4`), `loop = true`, and plays -
+    removed the `heroClips` array and the `heroQueueNext`/`heroSwitch`
+    two-video-element crossfade machinery entirely, since there's
+    nothing left to crossfade between. `#heroVideoB` is now unused on
+    both breakpoints (it already was on mobile). The visibility-resume
+    and first-interaction Low-Power-Mode-kick handling, previously
+    duplicated once per branch, is now written once and shared by
+    both.
+  - **None of the 9 original clip files were deleted or modified** -
+    `hero-2.mp4` is also referenced independently by the client-
+    proposal page generator (`proposals/sessions-4q8x2m/content.js`,
+    a feature this round discovered while exploring - unrelated to the
+    homepage hero), so only the new combined file was added.
+  Verified with Playwright: at 1280px, `#heroVideoA` resolves to
+  `hero-combined.mp4`, `loop:true`, actually playing (`paused:false` -
+  this environment's headless Chromium can decode H.264, unlike some
+  earlier sessions' sandboxes); `#heroVideoB` never gets a `src`. At
+  390px, mobile is completely unaffected, still loads
+  `hero-mobile-1.mp4` exactly as before. No console/JS errors either
+  width. `node -c assets/main.js`. `ffprobe` on the combined file
+  confirms ≈45.1s duration (matches the sum of the 9 originals),
+  960x540, h264, no audio. PR #195, squash-merged to `main`.
+- **Next goal:** Nothing pending from this specific change.
+- **Anything the next session needs to know:** If `hero-combined.mp4`
+  ever needs updating (new/different clips, reordering), **rebuild it
+  from scratch with ffmpeg's `concat` filter after normalizing every
+  source clip to a consistent CFR framerate first** - don't try to
+  patch it by re-cutting the existing combined file, and don't use the
+  concat demuxer/stream-copy unless every source is already bit-
+  identical in codec/resolution/framerate. The 9 original per-clip
+  files are intentionally still in the repo (not dead weight) - at
+  least `hero-2.mp4` is used by the separate client-proposal feature
+  (`proposals/`), so don't delete any of them without checking for
+  other references first. This session also started in a fresh
+  container with a stale local checkout (far behind `origin/main`,
+  missing ~190 PRs of unrelated feature work: SEO pages, the
+  client-proposal generator, etc.) - always verify against
+  `origin/main` directly rather than trusting a carried-over local
+  checkout's state.
+
+### Latest status (previous)
 - **Date:** 2026-12-01 (later: couples page related cards now חברות וצוותים + אירועים ומסיבות instead of סדנה פתוחה + ריטריט, per Eldar)
 - **What changed (Eldar approved and asked to publish):**
   - **"אולי יעניין אתכם גם"** block above the footer on business, private-groups,
@@ -2366,6 +2432,11 @@ that already happened once (see History).
 - **Anything the next session needs to know:** See the 2026-08-03 entry's notes about push auth (`GITHUB_TOKEN_ICYPOWER`) and the two-session-at-once risk.
 
 ### History (previous)
+- 2026-12-10 — Combined the 9 desktop hero-background clips into one
+  looping video (assets/video/hero-combined.mp4, ffmpeg concat filter
+  after normalizing framerates); desktop now just loops one file, same
+  as mobile already did. Original 9 clip files untouched. PR #195,
+  merged.
 - 2026-12-01 — Related-page cards, nav "how it works" removed, logo strip moved up, review phone numbers blurred, photos compressed.
 - 2026-11-25 — Search Console ownership verified; Eldar to submit sitemap.xml + request indexing.
 - 2026-11-25 — Added the Google Search Console verification file + `_redirects` rewrite.
