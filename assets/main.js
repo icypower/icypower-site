@@ -150,104 +150,29 @@
     });
   });
 
-  /* ---- hero video: instant hard-cut switching between clips ----
-     Two stacked <video> elements swap which one is "active" (opacity 1,
-     no transition - an instant cut, not a fade). The next clip is
-     preloaded into the hidden element while the visible one is still
-     playing, so by the time we switch, the new clip is already loaded
-     and playing underneath - no flash of black/blank. */
+  /* ---- hero video: one looping clip, mobile and desktop alike ----
+     #heroVideoA plays a single file on native loop; #heroVideoB is kept
+     in the markup but unused on both breakpoints. Desktop's clip is
+     assets/video/hero-combined.mp4 - the former 9 separate clips
+     (hero-9/16/13/11/2/4/5/10/15.mp4), concatenated once into one file
+     in their original order so the hero plays them back-to-back without
+     any JS-driven clip-switching at all. Those 9 source files are still
+     in the repo and still used elsewhere (a client-proposal page
+     references hero-2.mp4 directly) - only the hero stopped reading
+     them individually. */
   var heroVidA = document.getElementById('heroVideoA');
   var heroVidB = document.getElementById('heroVideoB');
   var heroMq = window.matchMedia('(max-width:680px)');
-  if (heroVidA && heroVidB && heroMq.matches) {
-    /* Mobile: a single short clip Eldar provided, just looped natively -
-       no crossfade machinery needed for one clip, and #heroVideoB stays
-       unused. Desktop keeps the multi-clip crossfade below untouched. */
-    heroVidA.src = 'assets/video/hero-mobile-1.mp4';
+  if (heroVidA && heroVidB) {
+    heroVidA.src = heroMq.matches ? 'assets/video/hero-mobile-1.mp4' : 'assets/video/hero-combined.mp4';
     heroVidA.loop = true;
     heroVidA.classList.add('is-active');
     heroVidA.play();
 
-    function heroMobileResume() {
-      if (!document.hidden && heroVidA.paused) { heroVidA.play(); }
-    }
-    document.addEventListener('visibilitychange', heroMobileResume);
-    window.addEventListener('pageshow', heroMobileResume);
-
-    function heroMobileKick() {
-      if (heroVidA.paused) { heroVidA.play(); }
-    }
-    var mobileKickEvents = ['touchstart', 'click', 'scroll', 'keydown'];
-    function heroMobileKickOnce() {
-      heroMobileKick();
-      mobileKickEvents.forEach(function (evt) {
-        document.removeEventListener(evt, heroMobileKickOnce);
-      });
-    }
-    mobileKickEvents.forEach(function (evt) {
-      document.addEventListener(evt, heroMobileKickOnce, { once: true, passive: true });
-    });
-  } else if (heroVidA && heroVidB) {
-    var heroClips = [
-      'assets/video/hero-9.mp4',
-      'assets/video/hero-16.mp4',
-      'assets/video/hero-13.mp4',
-      'assets/video/hero-11.mp4',
-      'assets/video/hero-2.mp4',
-      'assets/video/hero-4.mp4',
-      'assets/video/hero-5.mp4',
-      'assets/video/hero-10.mp4',
-      'assets/video/hero-15.mp4'
-    ];
-    var heroIndex = 0;
-    var heroCurrent = heroVidA;
-    var heroNext = heroVidB;
-
-    function heroQueueNext() {
-      var nextIndex = (heroIndex + 1) % heroClips.length;
-      heroNext.src = heroClips[nextIndex];
-      heroNext.load();
-    }
-
-    function heroSwitch() {
-      heroIndex = (heroIndex + 1) % heroClips.length;
-      var incoming = heroNext;
-      var outgoing = heroCurrent;
-      // don't touch currentTime here - load() already reset it to 0 when
-      // this clip was queued earlier; forcing another seek right at the
-      // switch moment caused a brief decode stall. Only reveal it once
-      // play() confirms playback has actually started.
-      var playPromise = incoming.play();
-      function reveal() {
-        incoming.classList.add('is-active');
-        outgoing.classList.remove('is-active');
-      }
-      if (playPromise && typeof playPromise.then === 'function') {
-        playPromise.then(reveal).catch(reveal);
-      } else {
-        reveal();
-      }
-      heroCurrent = incoming;
-      heroNext = outgoing;
-      // the switch is instant (no fade), so the outgoing clip is already
-      // invisible immediately - safe to reuse it as the preload buffer
-      // right away instead of waiting for a transition to finish
-      heroQueueNext();
-    }
-
-    heroVidA.addEventListener('ended', heroSwitch);
-    heroVidB.addEventListener('ended', heroSwitch);
-
-    heroCurrent.src = heroClips[0];
-    heroCurrent.play();
-    heroQueueNext();
-
     // Mobile browsers (iOS Safari, Chrome Android) pause videos when the app
-    // is backgrounded. Resume the active clip when the user returns.
+    // is backgrounded. Resume the clip when the user returns.
     function heroResume() {
-      if (!document.hidden && heroCurrent.paused) {
-        heroCurrent.play();
-      }
+      if (!document.hidden && heroVidA.paused) { heroVidA.play(); }
     }
     document.addEventListener('visibilitychange', heroResume);
     // pageshow fires on back-forward cache restore (bfcache) — visibilitychange
@@ -262,17 +187,17 @@
     // visitors almost always touch/scroll immediately, this makes the hero
     // video play even in Low Power Mode, right after they engage with the page.
     function heroKick() {
-      if (heroCurrent.paused) { heroCurrent.play(); }
+      if (heroVidA.paused) { heroVidA.play(); }
     }
     var kickEvents = ['touchstart', 'click', 'scroll', 'keydown'];
     function heroKickOnce() {
       heroKick();
       kickEvents.forEach(function (ev) {
-        window.removeEventListener(ev, heroKickOnce);
+        document.removeEventListener(ev, heroKickOnce);
       });
     }
     kickEvents.forEach(function (ev) {
-      window.addEventListener(ev, heroKickOnce, { passive: true });
+      document.addEventListener(ev, heroKickOnce, { once: true, passive: true });
     });
   }
 
